@@ -126,7 +126,7 @@ func TestCableLengthMatchesIntegral(t *testing.T) {
 	for i := 0; i < n; i++ {
 		x := (float64(i) + 0.5) * dx
 		slope := math.Sinh((x - cat.VertexX()) / cat.C())
-		sum += math.Sqrt(1 + slope*slope) * dx
+		sum += math.Sqrt(1+slope*slope) * dx
 	}
 	if !near(got, sum, 1e-4) {
 		t.Errorf("Length = %v, numeric integral = %v", got, sum)
@@ -310,5 +310,21 @@ func TestSlopeAtVertexZero(t *testing.T) {
 	}
 	if m := cat.TensionMagnitudeAt(0); m <= cat.Tension {
 		t.Errorf("TensionMagnitudeAt(0) = %v, want > H = %v", m, cat.Tension)
+	}
+}
+
+func TestBuildProfileIsolation(t *testing.T) {
+	cat, err := NewCatenary(Params{Span: 300, Tension: 50000, Weight: 50})
+	if err != nil {
+		t.Fatalf("NewCatenary: %v", err)
+	}
+	p1 := cat.BuildProfile(11)
+	p1.Points[0].Y = 999
+	p2 := cat.BuildProfile(11)
+	if p1.Points[0].Y != 999 {
+		t.Error("first profile points were overwritten by a later BuildProfile")
+	}
+	if p2.Points[0].Y == 999 {
+		t.Error("second profile inherited the mutated first point")
 	}
 }

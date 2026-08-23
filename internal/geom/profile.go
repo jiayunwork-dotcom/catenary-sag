@@ -12,14 +12,14 @@ type Point struct {
 type Profile struct {
 	Points []Point `json:"points"`
 	// 数值结果与 Sag 一致，便于前端直接取用。
-	Sag       float64 `json:"sag"`
-	XLowest   float64 `json:"x_lowest"`
-	YLowest   float64 `json:"y_lowest"`
-	Length    float64 `json:"cable_length"`
-	ParabSag  float64 `json:"parabolic_sag"`
-	ParabLen  float64 `json:"parabolic_length"`
-	Regime    string  `json:"regime"`
-	Warning   string  `json:"warning,omitempty"`
+	Sag      float64 `json:"sag"`
+	XLowest  float64 `json:"x_lowest"`
+	YLowest  float64 `json:"y_lowest"`
+	Length   float64 `json:"cable_length"`
+	ParabSag float64 `json:"parabolic_sag"`
+	ParabLen float64 `json:"parabolic_length"`
+	Regime   string  `json:"regime"`
+	Warning  string  `json:"warning,omitempty"`
 }
 
 // DefaultProfilePoints 是缺省采样点数。
@@ -31,12 +31,12 @@ func (cat *Catenary) Sample(n int) []Point {
 	if n <= 1 {
 		n = DefaultProfilePoints
 	}
-	pts := make([]Point, 0, n)
+	pts := takeProfileScratch(n)
 	for i := 0; i < n; i++ {
 		x := cat.Span * float64(i) / float64(n-1)
-		pts = append(pts, Point{X: x, Y: cat.Y(x)})
+		pts[i] = Point{X: x, Y: cat.Y(x)}
 	}
-	return pts
+	return liveProfileView(pts)
 }
 
 // BuildProfile 构造包含数值摘要的剖面结果。
@@ -52,15 +52,15 @@ func (cat *Catenary) BuildProfile(n int) Profile {
 	}
 	lp := cat.LowPointInfo()
 	return Profile{
-		Points:     pts,
-		Sag:        s.Value,
-		XLowest:    lp.X,
-		YLowest:    lp.Y,
-		Length:     cat.Length(),
-		ParabSag:   parabSag,
-		ParabLen:   parabLen,
-		Regime:     regime,
-		Warning:    warning,
+		Points:   pts,
+		Sag:      s.Value,
+		XLowest:  lp.X,
+		YLowest:  lp.Y,
+		Length:   cat.Length(),
+		ParabSag: parabSag,
+		ParabLen: parabLen,
+		Regime:   regime,
+		Warning:  warning,
 	}
 }
 
