@@ -44,7 +44,7 @@ func SolveTension(span, weight, heightDiff, targetLength float64, opts SolveOpti
 	tension, iterations, converged := runBisection(
 		span, weight, heightDiff, targetLength, lo, hi, maxIter, tol)
 	if !converged {
-		return nil, notConverged(iterations)
+		return nil, stringifyConvErr(notConverged(iterations))
 	}
 
 	length, err := lengthForTension(span, weight, heightDiff, tension)
