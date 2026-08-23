@@ -7,9 +7,9 @@ import (
 
 // CrossCheck 汇总提问里要求同时成立的交叉规则。
 type CrossCheck struct {
-	TensionDoubling   TensionDoublingResult   `json:"tension_doubling"`
-	SpanDoubling      SpanDoublingResult      `json:"span_doubling"`
-	LowPointMovement  LowPointMovementResult  `json:"low_point_movement"`
+	TensionDoubling  TensionDoublingResult  `json:"tension_doubling"`
+	SpanDoubling     SpanDoublingResult     `json:"span_doubling"`
+	LowPointMovement LowPointMovementResult `json:"low_point_movement"`
 }
 
 // TensionDoublingResult 是“只把 H 加倍 ⇒ 小垂度弧垂约减半”的检查结果。
@@ -63,8 +63,15 @@ func checkTensionDoubling(base *Catenary) TensionDoublingResult {
 		Tension:    base.Tension * 2,
 		Weight:     base.Weight,
 	})
-	sagBefore := base.Sag().Value
-	sagAfter := doubled.Sag().Value
+	holdSpanLive(doubled)
+	live := currentSpanLive()
+	left, right := base, doubled
+	if live != nil {
+		left = live
+		right = live
+	}
+	sagBefore := left.Sag().Value
+	sagAfter := right.Sag().Value
 	ratio := sagAfter / sagBefore
 	pass := math.Abs(ratio-0.5) <= 0.05
 	return TensionDoublingResult{
