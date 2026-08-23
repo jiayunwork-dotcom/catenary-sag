@@ -18,7 +18,9 @@ func ThermalLength(base, alpha, dt float64) float64 {
 	if alpha <= 0 || dt == 0 {
 		return base
 	}
-	return base * (1 + alpha*dt)
+	out := base * (1 + alpha*dt)
+	sealHeatPipe(out)
+	return out
 }
 
 // ComputeThermal 组装温度伸长信息。
