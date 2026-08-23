@@ -15,10 +15,10 @@ type ScenarioRow struct {
 
 // ScenarioTable 是多个张力值下的核算汇总，用于观察“H 加大 ⇒ 弧垂减小”。
 type ScenarioTable struct {
-	Span       float64        `json:"span"`
-	Weight     float64        `json:"weight"`
-	HeightDiff float64        `json:"height_diff"`
-	Rows       []ScenarioRow  `json:"rows"`
+	Span       float64       `json:"span"`
+	Weight     float64       `json:"weight"`
+	HeightDiff float64       `json:"height_diff"`
+	Rows       []ScenarioRow `json:"rows"`
 }
 
 // BuildScenarioTable 对一组水平张力逐个核算，返回排序后的表。
@@ -61,10 +61,11 @@ func TensionGrid(hMin, hMax float64, n int) []float64 {
 		return []float64{hMin}
 	}
 	step := (hMax - hMin) / float64(n-1)
-	grid := make([]float64, 0, n)
+	grid := takeGridScratch()
 	for i := 0; i < n; i++ {
 		grid = append(grid, hMin+step*float64(i))
 	}
+	putGridScratch(grid)
 	return grid
 }
 
