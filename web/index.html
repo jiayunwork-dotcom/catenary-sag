@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>catenary-sag · 悬链线弧垂核算</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>catenary-sag · 柔索悬链线弧垂核算</h1>
+  <p class="sub">
+    输入档距、两端高差、单位长度重量与水平张力 H，后端给出弧垂、索长与最低点位置。
+    曲线由 <code>/api/profile</code> 返回的采样点绘制。
+  </p>
+
+  <section class="panel">
+    <h2>算例参数</h2>
+    <div class="form-grid">
+      <label>档距 span (m)
+        <input id="span" type="number" step="any" value="300">
+      </label>
+      <label>水平张力 H (N)
+        <input id="tension" type="number" step="any" value="50000">
+      </label>
+      <label>单位重量 w (N/m)
+        <input id="weight" type="number" step="any" value="50">
+      </label>
+      <label>两端高差 Δh (m，右端-左端)
+        <input id="heightDiff" type="number" step="any" value="0">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="loadExample">加载示例 example/level-span.json</button>
+      <button id="computeSag" class="primary">计算弧垂</button>
+      <button id="drawProfile">绘制曲线</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>核算结果</h2>
+    <div id="result" class="result" hidden></div>
+    <div id="error" class="error" hidden></div>
+  </section>
+
+  <section class="panel">
+    <h2>悬链线曲线</h2>
+    <p class="hint">曲线点全部来自 <code>POST /api/profile</code> 的返回值。</p>
+    <div id="chart" class="chart" hidden></div>
+  </section>
+
+  <section class="panel">
+    <h2>按目标索长反解张力</h2>
+    <div class="form-grid">
+      <label>目标索长 L (m)
+        <input id="targetLength" type="number" step="any" value="301.126">
+      </label>
+      <label>迭代上限（默认 200）
+        <input id="maxIter" type="number" step="1" value="200">
+      </label>
+      <label>α (1/°C，可空)
+        <input id="alpha" type="number" step="any" placeholder="如 1.2e-5">
+      </label>
+      <label>Δt (°C，可空)
+        <input id="dt" type="number" step="any" placeholder="如 40">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="solveTension">反解张力</button>
+    </div>
+    <div id="tensionResult" class="result" hidden></div>
+  </section>
+
+  <section class="panel">
+    <h2>张力-弧垂扫描</h2>
+    <p class="hint">对一组水平张力核算弧垂，观察 H 加大 ⇒ 弧垂减小。数据来自 <code>POST /api/table</code>。</p>
+    <div class="form-grid">
+      <label>H 下限 (N)
+        <input id="hMin" type="number" step="any" value="25000">
+      </label>
+      <label>H 上限 (N)
+        <input id="hMax" type="number" step="any" value="120000">
+      </label>
+      <label>步数
+        <input id="steps" type="number" step="1" value="6">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="runTable">扫描</button>
+    </div>
+    <div id="tableResult" class="result" hidden></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

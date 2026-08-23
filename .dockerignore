@@ -1,0 +1,15 @@
+.git
+.gitignore
+**/node_modules/
+**/vendor/
+**/dist/
+**/build/
+**/*.exe
+**/*.test
+**/*.out
+.DS_Store
+*.zip
+nohup.out
+server.out
+probe.log
+run.log
