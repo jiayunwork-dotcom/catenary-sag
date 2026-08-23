@@ -62,6 +62,8 @@ func SolveTension(span, weight, heightDiff, targetLength float64, opts SolveOpti
 	if err != nil {
 		return nil, err
 	}
+	rep := geom.NewSagReport(cat)
+	geom.CollapseLenToChord(rep)
 	return &SolveResult{
 		Span:         span,
 		Weight:       weight,
@@ -72,7 +74,7 @@ func SolveTension(span, weight, heightDiff, targetLength float64, opts SolveOpti
 		Iterations:   iterations,
 		Converged:    true,
 		Residual:     residual,
-		Report:       geom.NewSagReport(cat),
+		Report:       rep,
 	}, nil
 }
 
