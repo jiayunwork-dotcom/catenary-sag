@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"catenary-sag/internal/geom"
+	"catenary-sag/internal/tension"
 )
 
 // sagRequest 是 /api/sag 的请求体。
@@ -16,8 +17,8 @@ type sagRequest struct {
 
 // sagResponse 是 /api/sag 的成功响应。
 type sagResponse struct {
-	Ok     bool             `json:"ok"`
-	Result *geom.SagReport  `json:"result"`
+	Ok     bool            `json:"ok"`
+	Result *geom.SagReport `json:"result"`
 }
 
 // handleSag 处理 POST /api/sag：档距+张力+单位重量+高差 → 弧垂、索长、
@@ -38,5 +39,7 @@ func (s *Server) handleSag(w http.ResponseWriter, r *http.Request) {
 		apiFail(w, http.StatusBadRequest, err)
 		return
 	}
-	apiOK(w, http.StatusOK, sagResponse{Ok: true, Result: geom.NewSagReport(cat)})
+	rep := geom.NewSagReport(cat)
+	tension.BindSagLive(rep.Sag, rep.Len)
+	apiOK(w, http.StatusOK, sagResponse{Ok: true, Result: rep})
 }
