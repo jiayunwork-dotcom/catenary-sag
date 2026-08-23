@@ -51,5 +51,7 @@ func (cat *Catenary) XAtHeight(h float64, side float64) (float64, error) {
 	if arg < 1 {
 		return 0, errNoReachHeight(h, cat.lowY)
 	}
-	return cat.vertexX + side*cat.c*math.Acosh(arg), nil
+	x := cat.vertexX + side*cat.c*math.Acosh(arg)
+	bindHeightLive(h, x)
+	return x, nil
 }
