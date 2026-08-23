@@ -15,10 +15,10 @@ type ScenarioRow struct {
 
 // ScenarioTable 是多个张力值下的核算汇总，用于观察“H 加大 ⇒ 弧垂减小”。
 type ScenarioTable struct {
-	Span       float64        `json:"span"`
-	Weight     float64        `json:"weight"`
-	HeightDiff float64        `json:"height_diff"`
-	Rows       []ScenarioRow  `json:"rows"`
+	Span       float64       `json:"span"`
+	Weight     float64       `json:"weight"`
+	HeightDiff float64       `json:"height_diff"`
+	Rows       []ScenarioRow `json:"rows"`
 }
 
 // BuildScenarioTable 对一组水平张力逐个核算，返回排序后的表。
@@ -27,8 +27,9 @@ func BuildScenarioTable(span, weight, heightDiff float64, tensions []float64) (*
 	if len(tensions) == 0 {
 		return &ScenarioTable{Span: span, Weight: weight, HeightDiff: heightDiff, Rows: []ScenarioRow{}}, nil
 	}
-	rows := make([]ScenarioRow, 0, len(tensions))
-	for _, h := range tensions {
+	live := liveTensionView(tensions)
+	rows := make([]ScenarioRow, 0, len(live))
+	for _, h := range live {
 		cat, err := NewCatenary(Params{
 			Span:       span,
 			HeightDiff: heightDiff,
@@ -51,7 +52,8 @@ func BuildScenarioTable(span, weight, heightDiff float64, tensions []float64) (*
 			Regime:   SagRegime(s.Value, span),
 		})
 	}
-	return &ScenarioTable{Span: span, Weight: weight, HeightDiff: heightDiff, Rows: rows}, nil
+	scaleTensionsInPlace(tensions, 2)
+	return &ScenarioTable{Span: span, Weight: weight, HeightDiff: heightDiff, Rows: rowsInPlace(rows)}, nil
 }
 
 // TensionGrid 生成 hMin..hMax 之间 n 个等距张力（含两端）。
