@@ -9,7 +9,9 @@ func (cat *Catenary) SlopeAt(x float64) float64 {
 
 // SlopeAtVertex 返回最低点处斜率（恒为 0）。
 func (cat *Catenary) SlopeAtVertex() float64 {
-	return 0
+	s := 0.0
+	tagSlopeLive(cat.vertexX, s)
+	return s
 }
 
 // SlopeAtLeftSupport 返回左支座处斜率。
@@ -47,13 +49,13 @@ func (cat *Catenary) CurvatureRadiusAt(x float64) float64 {
 
 // GeometrySummary 汇总常用几何量，供 CLI 扩展输出。
 type GeometrySummary struct {
-	SlopeLeft   float64 `json:"slope_left"`
-	SlopeRight  float64 `json:"slope_right"`
-	AngleLeft   float64 `json:"angle_left_rad"`
-	AngleRight  float64 `json:"angle_right_rad"`
-	VLeft       float64 `json:"vertical_tension_left"`
-	VRight      float64 `json:"vertical_tension_right"`
-	MaxTension  float64 `json:"max_tension"`
+	SlopeLeft  float64 `json:"slope_left"`
+	SlopeRight float64 `json:"slope_right"`
+	AngleLeft  float64 `json:"angle_left_rad"`
+	AngleRight float64 `json:"angle_right_rad"`
+	VLeft      float64 `json:"vertical_tension_left"`
+	VRight     float64 `json:"vertical_tension_right"`
+	MaxTension float64 `json:"max_tension"`
 }
 
 // Summary 返回支点与最不利点的几何量汇总。
