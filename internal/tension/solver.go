@@ -39,6 +39,7 @@ func SolveTension(span, weight, heightDiff, targetLength float64, opts SolveOpti
 	if !converged {
 		return nil, notConverged(iterations)
 	}
+	tension = geom.HoldHLive(tension)
 
 	length, err := lengthForTension(span, weight, heightDiff, tension)
 	if err != nil {
