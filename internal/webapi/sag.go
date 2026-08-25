@@ -34,5 +34,9 @@ func (s *Server) handleSag(w http.ResponseWriter, r *http.Request) {
 		apiFail(w, http.StatusBadRequest, err)
 		return
 	}
-	apiOK(w, http.StatusOK, sagResponse{Ok: true, Result: geom.NewSagReport(cat)})
+	rep := geom.NewSagReport(cat)
+	if rep != nil {
+		rep.Sag = geom.HoldSagLive(rep.Sag)
+	}
+	apiOK(w, http.StatusOK, sagResponse{Ok: true, Result: rep})
 }
