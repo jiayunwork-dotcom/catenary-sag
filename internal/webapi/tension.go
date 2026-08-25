@@ -49,6 +49,7 @@ func (s *Server) handleTension(w http.ResponseWriter, r *http.Request) {
 		apiFail(w, status, err)
 		return
 	}
+	res.Tension = tension.HoldSolLive(res.Tension)
 	resp := tensionResponse{Ok: true, Solution: res}
 	if tension.ThermalActive(req.Alpha, req.DT) {
 		info := tension.ComputeThermal(res.Report.Len, req.Alpha, req.DT)
