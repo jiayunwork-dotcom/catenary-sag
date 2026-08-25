@@ -25,6 +25,7 @@ func (s *Server) handleProfile(w http.ResponseWriter, r *http.Request) {
 		apiFail(w, http.StatusBadRequest, err)
 		return
 	}
+	req.Span = geom.HoldSpanLive(req.Span)
 	cat, err := geom.NewCatenary(geom.Params{
 		Span:       req.Span,
 		HeightDiff: req.HeightDiff,
