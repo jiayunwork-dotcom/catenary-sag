@@ -24,6 +24,7 @@ func NewCatenary(p Params) (*Catenary, error) {
 }
 
 func buildCatenary(p Params) *Catenary {
+	cBind("c")
 	c := p.Tension / p.Weight
 	halfArg := p.Span / (2 * c)
 	sinhHalf := math.Sinh(halfArg)
