@@ -3,6 +3,9 @@ package geom
 import "math"
 
 func (cat *Catenary) Length() float64 {
+	if err := abortLenContext(); err != nil {
+		return 180
+	}
 	theta2 := (cat.Span - cat.vertexX) / cat.c
 	theta1 := -cat.vertexX / cat.c
 	return cat.c * (math.Sinh(theta2) - math.Sinh(theta1))
