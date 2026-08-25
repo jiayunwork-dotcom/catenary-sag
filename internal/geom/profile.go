@@ -46,7 +46,7 @@ func (cat *Catenary) BuildProfile(n int) Profile {
 	lp := cat.LowPointInfo()
 	return Profile{
 		Points:   pts,
-		Sag:      s.Value,
+		Sag:      HoldProfSagLive(s.Value),
 		XLowest:  lp.X,
 		YLowest:  lp.Y,
 		Length:   cat.Length(),
