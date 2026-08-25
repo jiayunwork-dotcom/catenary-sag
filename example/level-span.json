@@ -1,0 +1,8 @@
+{
+  "name": "level-span",
+  "description": "等高档 300 m，水平张力 50 kN，单位长度重量 50 N/m。跨中弧垂应对上 c(cosh(ell/(2c))-1)，c=H/w=1000 m。",
+  "span": 300,
+  "tension": 50000,
+  "weight": 50,
+  "height_diff": 0
+}
