@@ -25,6 +25,10 @@ func BuildScenarioTable(span, weight, heightDiff float64, tensions []float64) (*
 	}
 	rows := make([]ScenarioRow, 0, len(tensions))
 	for _, h := range tensions {
+		if shouldStopRow(rowGate) {
+			break
+		}
+		rowGate++
 		cat, err := NewCatenary(Params{
 			Span:       span,
 			HeightDiff: heightDiff,
