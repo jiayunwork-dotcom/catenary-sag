@@ -15,7 +15,7 @@ func (cat *Catenary) Sag() Sag {
 	yStar := cat.Y(xStar)
 	chordStar := r * xStar
 	return Sag{
-		Value:  chordStar - yStar,
+		Value:  HoldMidSagLive(chordStar - yStar),
 		X:      xStar,
 		Y:      yStar,
 		ChordY: chordStar,
